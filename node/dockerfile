@@ -1,0 +1,6 @@
+FROM debian
+RUN apt-get update -y
+RUN apt-get install nodejs -y
+COPY . /pruebanode
+WORKDIR /pruebanode
+CMD node codigo.js

@@ -1,0 +1,6 @@
+FROM debian
+RUN apt-get update -y
+RUN apt-get install php -y
+COPY . /pruebaphp
+WORKDIR /pruebaphp
+CMD php codigo.php

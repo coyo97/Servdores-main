@@ -1,0 +1,40 @@
+version: '3.1'
+services:
+  mysql:
+    build:
+      context: .
+      dockerfile: mysql.dockerfile
+    stdin_open: true
+    tty: true
+    container_name: mysql
+    restart: always
+    ports:
+      - "3306:3306"
+    networks:
+      myweb:
+        ipv4_address: 125.50.0.100
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+    volumes:
+      - ./db-data:/var/lib/mysql
+  webphp:
+      build:
+        context: . 
+        dockerfile: php.dockerfile
+      restart: always
+      environment:
+        - BASE_IP=125.50.0.100:3306
+      ports:
+        - "8080:80"
+      networks:
+        myweb:
+          ipv4_address: 125.50.0.110
+      volumes:
+        - ./php-www:/var/www/html/ 
+networks:
+  myweb:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 125.50.0.0/16
+          gateway: 125.50.0.1

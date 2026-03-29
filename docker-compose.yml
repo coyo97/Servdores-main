@@ -1,0 +1,12 @@
+version: '3.1'
+services:
+  sercioBase:
+    image: basemysql
+  servicoweb:
+    environment:
+      BASE_IP: "servioBase"    
+    image: webprueba
+    depends_on: 
+      - servicioBase
+    ports:
+       - 1234:80

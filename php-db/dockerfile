@@ -1,0 +1,7 @@
+FROM php:apache
+EXPOSE 80
+ENV BD_HOST="127.0.0.1"
+ENV BD_ROOT_PASSWORD="12345"
+COPY conectar.php /var/www/html/
+RUN  docker-php-ext-install mysqli 
+RUN  docker-php-ext-enable mysqli

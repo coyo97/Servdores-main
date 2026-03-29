@@ -1,0 +1,14 @@
+version: '3.1'
+services:
+  marioBaseDatos:
+    image: coyodatabase
+    ports:
+     - 3306:3306
+  coyoweb:
+    environment:
+      - BASE_IP="marioBaseDatos"    
+    image: coyoweb
+    depends_on: 
+     - marioBaseDatos
+    ports:
+     - 1234:80
